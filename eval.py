@@ -17,6 +17,8 @@ def parse_args():
     p.add_argument('--data-root', type=str, required=True)
     p.add_argument('--checkpoint', type=str, required=True)
     p.add_argument('--img-size', type=int, default=224)
+    p.add_argument('--mean', type=float, nargs=3, default=[0.485, 0.456, 0.406], help='Normalization mean (RGB)')
+    p.add_argument('--std', type=float, nargs=3, default=[0.229, 0.224, 0.225], help='Normalization std (RGB)')
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--num-workers', type=int, default=4)
     p.add_argument('--out-csv', type=str, default='outputs/test_metrics.csv')
@@ -28,7 +30,7 @@ def main():
     args = parse_args()
     os.makedirs(os.path.dirname(args.out_csv), exist_ok=True)
 
-    train_ds, test_ds = build_datasets(args.data_root, args.img_size)
+    train_ds, test_ds = build_datasets(args.data_root, args.img_size, args.mean, args.std)
     classes = train_ds.classes
     file_paths = [p for p, _ in getattr(test_ds, 'samples', [])]
     device = 'cuda' if torch.cuda.is_available() else 'cpu'

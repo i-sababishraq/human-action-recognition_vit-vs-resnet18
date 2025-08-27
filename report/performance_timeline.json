@@ -1,0 +1,22 @@
+[
+  {
+    "timestamp": "2025-08-27T00:00:00",
+    "model": "resnet18",
+    "tag": "initial run",
+    "metrics": {
+      "accuracy": 0.7851851851851852,
+      "macro_f1": 0.7847444860312464
+    },
+    "outputs_path": "outputs/resnet18"
+  },
+  {
+    "timestamp": "2025-08-27T00:00:00",
+    "model": "vit_b16",
+    "tag": "initial run (ResNet-like hyperparams)",
+    "metrics": {
+      "accuracy": 0.4222222222222222,
+      "macro_f1": 0.4116731524848023
+    },
+    "outputs_path": "outputs/vit_b16"
+  }
+]

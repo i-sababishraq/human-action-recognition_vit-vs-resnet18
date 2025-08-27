@@ -20,6 +20,9 @@ class TrainConfig:
     scheduler: str = 'cosine'
     seed: int = 42
     label_smoothing: float = 0.0
+    # Preprocessing (filled at runtime from dataset transforms)
+    norm_mean: list | None = None
+    norm_std: list | None = None
 
     def to_json(self, path: str):
         with open(path, 'w') as f:

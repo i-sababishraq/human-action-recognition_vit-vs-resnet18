@@ -20,6 +20,8 @@ def parse_args():
     p.add_argument('--data-root', type=str, required=True)
     p.add_argument('--model', type=str, choices=['resnet18', 'vit_b16'], default='resnet18')
     p.add_argument('--img-size', type=int, default=224)
+    p.add_argument('--mean', type=float, nargs=3, default=[0.485, 0.456, 0.406], help='Normalization mean (RGB)')
+    p.add_argument('--std', type=float, nargs=3, default=[0.229, 0.224, 0.225], help='Normalization std (RGB)')
     p.add_argument('--batch-size', type=int, default=128)
     p.add_argument('--epochs', type=int, default=20)
     p.add_argument('--lr', type=float, default=1e-3)
@@ -37,7 +39,7 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     set_seed(args.seed)
 
-    train_ds, test_ds = build_datasets(args.data_root, args.img_size)
+    train_ds, test_ds = build_datasets(args.data_root, args.img_size, args.mean, args.std)
     num_classes = len(train_ds.classes)
 
     # Optional validation split
@@ -66,8 +68,18 @@ def main():
         scheduler = None
 
     cfg = TrainConfig(model=args.model, img_size=args.img_size, batch_size=args.batch_size, epochs=args.epochs,
-                      lr=args.lr, weight_decay=args.weight_decay, scheduler=args.scheduler, seed=args.seed)
+                      lr=args.lr, weight_decay=args.weight_decay, scheduler=args.scheduler, seed=args.seed,
+                      norm_mean=list(args.mean), norm_std=list(args.std))
     cfg.to_json(os.path.join(args.out, 'config.json'))
+    # Human-readable header for logs
+    print(json.dumps({
+        'start_config': {
+            'model': args.model,
+            'img_size': args.img_size,
+            'mean': args.mean,
+            'std': args.std,
+        }
+    }))
     # Save classes for downstream scripts
     with open(os.path.join(args.out, 'classes.txt'), 'w') as f:
         for c in train_ds.classes:
