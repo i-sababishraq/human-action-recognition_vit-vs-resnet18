@@ -4,7 +4,7 @@ This project trains and evaluates two image classifiers on the Kaggle Human Acti
 - ResNet-18 (torchvision)
 - ViT-B/16 (timm)
 
-It includes: reproducible training, test-set evaluation to CSV, training logs, demo video generation with overlayed predictions, and a short report with insights and computational comparisons.
+It includes: reproducible training, test-set evaluation to CSV, training logs, and a short report with insights and computational comparisons.
 
 ## Dataset
 Kaggle: https://www.kaggle.com/datasets/shashankrapolu/human-action-recognition-dataset/data
@@ -76,22 +76,13 @@ python eval.py --data-root /path/to/dataset \
 
 The evaluation CSVs above (accuracy, macro metrics) and prediction CSVs are what graders will check.
 
-4) Generate a live-demo video with overlaid predictions
-```
-python demo_video.py --data-root /path/to/dataset \
-  --checkpoint outputs/resnet18/best.pt \
-  --split test --num-frames 200 \
-  --video-out outputs/resnet18/demo.mp4
-```
-Use your webcam with `--webcam 0` (requires GUI permissions) or provide `--images-dir`.
-
-5) Auto-run everything
+4) Auto-run everything
 ```
 bash run_all.sh /path/to/dataset
 ```
 This trains both models (short schedule by default), evaluates, benchmarks, and writes a summary under `report/`.
 
-6) Create submission zip (code + report + logs)
+5) Create submission zip (code + report + logs)
 ```
 bash scripts/make_zip.sh
 ```
@@ -102,7 +93,7 @@ Outputs: `submission_har.zip`.
 - CLI to generate evaluation results: see commands under Quickstart step 3 and `commands.md`.
 - Training logs: `outputs/<run>/train_log.json` and `logs/*.log`.
 - Test-set CSV metrics: `outputs/<run>/test_metrics.csv` and JSON details side-by-side.
-- Demo video: `outputs/<run>/demo.mp4`.
+
 
 ## Reproducibility
 - Deterministic seeds (`--seed 42` default)
@@ -119,7 +110,7 @@ HumanActionRecognition/
   logs/
   outputs/
   report/REPORT.md
-  train.py, eval.py, demo_video.py
+  train.py, eval.py
 ```
 
 ## Notes
