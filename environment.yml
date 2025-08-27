@@ -1,0 +1,25 @@
+name: har
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch>=2.2
+  - torchvision>=0.17
+  - pytorch-cuda=12.1  # comment this if no NVIDIA GPU
+  - cudatoolkit
+  - pip
+  - pip:
+      - timm>=0.9.16
+      - opencv-python
+      - scikit-learn
+      - numpy
+      - pandas
+      - tqdm
+      - matplotlib
+      - seaborn
+      - rich
+      - tensorboard
+      - onnxruntime
+  - kaggle
